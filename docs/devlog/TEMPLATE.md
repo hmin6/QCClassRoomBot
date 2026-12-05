@@ -4,7 +4,7 @@
 
 ## Shipped
 
-<!-- What merged: one bullet per PR, e.g. "**Thing** (#PR, closes #issue)", with sub-bullets for details. -->
+<!-- What this work delivered (PRs opened or merged today): one bullet per PR, e.g. "**Thing** (#PR, closes #issue)", with sub-bullets for details. -->
 
 ## Broke
 
