@@ -1,0 +1,33 @@
+name: Feature
+description: A new user-facing or system capability
+labels: ["type: feature"]
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Why is this needed? What problem does it solve?
+    validations:
+      required: true
+  - type: textarea
+    id: tasks
+    attributes:
+      label: Tasks
+      description: The concrete steps to get this done.
+      value: |
+        - [ ] 
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: How do we know this is done?
+      value: |
+        - [ ] 
+    validations:
+      required: true
+  - type: input
+    id: depends-on
+    attributes:
+      label: Depends on
+      description: Issues that must land first, e.g. "#4, #6".
+      placeholder: "#"

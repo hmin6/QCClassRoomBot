@@ -1,0 +1,52 @@
+name: Bug
+description: Something is broken
+labels: ["type: bug"]
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The exact query, command, or request that shows the bug.
+      placeholder: |
+        1. 
+        2. 
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual
+    validations:
+      required: true
+  - type: textarea
+    id: data-snapshot
+    attributes:
+      label: Data snapshot
+      description: >-
+        If the bug depends on schedule data: which export or term (e.g.
+        Schedule_A00_AllPrograms_<term>.csv, downloaded on YYYY-MM-DD) and the
+        day and time you queried.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where it happened
+      options:
+        - API
+        - Discord bot
+        - Web
+        - Scraper
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / screenshots
+      description: Paste logs or error output here. Drag screenshots into the next issue comment.
+      render: text

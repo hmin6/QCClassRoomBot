@@ -1,0 +1,33 @@
+name: Spike
+description: A time-boxed investigation; the output is a doc, not code
+title: "Spike: "
+labels: ["type: spike"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: What must this spike answer?
+    validations:
+      required: true
+  - type: input
+    id: timebox
+    attributes:
+      label: Timebox
+      description: Stop when this runs out, and write up what you found.
+      placeholder: e.g. 4h, 1 day
+    validations:
+      required: true
+  - type: input
+    id: output-doc
+    attributes:
+      label: Output doc
+      description: Where the write-up will live.
+      value: docs/spikes/<slug>.md
+    validations:
+      required: true
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
+      description: What this spike will deliberately not look into.
