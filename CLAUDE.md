@@ -50,6 +50,9 @@ docs/
   e.g. `docs/claude-md-review-rule`.
 - PR and commit titles use Conventional Commits with **no issue number** (GitHub's squash merge adds the PR
   number). Link the issue only in the PR body with `Closes #N`.
+- Before opening each PR, update today's devlog (`docs/devlog/YYYY-MM-DD.md`, created from `TEMPLATE.md` if
+  missing) with what this PR shipped plus anything that broke, was decided, or was learned during the work.
+  Include it in the same PR. Keep entries short and first person.
 - After opening a PR, don't merge yet. Have a fresh sub-agent review it: it reads the issue (`gh issue view`), or
   the PR description (`gh pr view`) when there's no issue, and the diff (`gh pr diff`), checks the acceptance
   criteria and the rules in this file, and reports problems. Fix real problems it finds (note nits but don't act
