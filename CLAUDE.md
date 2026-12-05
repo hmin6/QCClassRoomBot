@@ -46,13 +46,15 @@ docs/
 ## Workflow
 
 - For each issue: read it with `gh issue view <n>`, propose a plan, and **wait for approval before writing code**.
-- Branch names: `<type>/<issue>-<slug>`, e.g. `docs/2-claude-md`.
+- Branch names: `<type>/<issue>-<slug>`, e.g. `docs/2-claude-md`. When there's no issue, use `<type>/<slug>`,
+  e.g. `docs/claude-md-review-rule`.
 - PR and commit titles use Conventional Commits with **no issue number** (GitHub's squash merge adds the PR
   number). Link the issue only in the PR body with `Closes #N`.
-- After opening a PR, don't merge yet. Have a fresh sub-agent review it: it reads the issue (`gh issue view`) and
-  the diff (`gh pr diff`), checks the acceptance criteria and the rules in this file, and reports problems. Fix
-  anything it finds and push. Then give the user a short summary (what changed, review findings, anything
-  uncertain) and ask to merge. **Merge only after the user says so.**
+- After opening a PR, don't merge yet. Have a fresh sub-agent review it: it reads the issue (`gh issue view`), or
+  the PR description (`gh pr view`) when there's no issue, and the diff (`gh pr diff`), checks the acceptance
+  criteria and the rules in this file, and reports problems. Fix real problems it finds (note nits but don't act
+  on them) and push. Then give the user a short summary (what changed, review findings, anything uncertain) and
+  ask whether to merge. **Merge only after the user says so.**
 - Merge PRs with `gh pr merge <n> --squash --delete-branch`. Never use `--force` or `--admin`.
 - After merging: `git checkout main`, `git pull`.
 - Never add `Co-authored-by` trailers or "Generated with Claude Code" lines to commits or PRs.
