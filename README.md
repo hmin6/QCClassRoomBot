@@ -39,6 +39,7 @@ The system has two paths:
 ```
 .
 ├── backend/          # Python scraper, domain logic, and API
+│   ├── src/qcrooms/  # The Python package
 │   └── tests/
 │       └── fixtures/ # Sample schedule CSV exports
 ├── web/              # Web frontend (placeholder)
@@ -51,7 +52,17 @@ The system has two paths:
 
 ## Local setup
 
-Coming soon: see [#4](../../issues/4) (Python backend tooling) and [#6](../../issues/6) (Docker Compose for local Postgres).
+You need [uv](https://docs.astral.sh/uv/getting-started/installation/). It installs Python 3.12 and every dev tool for you.
+
+```
+cd backend
+uv sync
+uv run poe check
+```
+
+`check` runs the linter, type checker, and tests. See [backend/README.md](backend/README.md) for the other tasks.
+
+Local Postgres is coming in [#6](../../issues/6).
 
 ## License
 

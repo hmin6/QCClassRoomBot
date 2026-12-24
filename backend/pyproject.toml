@@ -1,0 +1,62 @@
+[project]
+name = "qcrooms"
+version = "0.1.0"
+description = "Finds Queens College classrooms with no class scheduled at a given time"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.178.0",
+    "poethepoet>=0.49.0",
+    "pyright[nodejs]>=1.1.414",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.8",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "C4", "PT", "RUF"]
+
+[tool.pyright]
+include = ["src", "tests"]
+pythonVersion = "3.12"
+typeCheckingMode = "strict"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--import-mode=importlib", "--strict-markers", "--strict-config"]
+filterwarnings = ["error"]
+
+[tool.poe.tasks.lint]
+help = "Check lint rules and formatting"
+sequence = [{ cmd = "ruff check ." }, { cmd = "ruff format --check ." }]
+
+[tool.poe.tasks.format]
+help = "Apply lint fixes and formatting"
+sequence = [{ cmd = "ruff check --fix ." }, { cmd = "ruff format ." }]
+
+[tool.poe.tasks.typecheck]
+help = "Type-check with pyright in strict mode"
+cmd = "pyright"
+
+[tool.poe.tasks.test]
+help = "Run the tests with line and branch coverage"
+cmd = "pytest --cov=qcrooms --cov-branch --cov-report=term-missing"
+
+[tool.poe.tasks.check]
+help = "Run lint, typecheck, and test, stopping at the first failure"
+sequence = ["lint", "typecheck", "test"]
+
+# Placeholder: replaced with uvicorn in #27.
+[tool.poe.tasks.dev]
+help = "Serve the API locally (not available until issue 27)"
+cmd = "python -c \"raise SystemExit('No API yet: wired up in issue 27')\""
