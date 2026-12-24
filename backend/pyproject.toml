@@ -43,6 +43,8 @@ sequence = [{ cmd = "ruff check ." }, { cmd = "ruff format --check ." }]
 [tool.poe.tasks.format]
 help = "Apply lint fixes and formatting"
 sequence = [{ cmd = "ruff check --fix ." }, { cmd = "ruff format ." }]
+# Still format when some lint errors can't be auto-fixed, but report the failure.
+ignore_fail = "return_non_zero"
 
 [tool.poe.tasks.typecheck]
 help = "Type-check with pyright in strict mode"
