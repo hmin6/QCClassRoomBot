@@ -15,6 +15,9 @@ Run these from `backend/`. The only prerequisite is [uv](https://docs.astral.sh/
 | `uv run poe typecheck` | run pyright in strict mode |
 | `uv run poe test` | run the tests with coverage |
 | `uv run poe dev` | serve the API (not available until #27) |
+| `uv run poe db-up` | start local Postgres and wait until it's healthy (needs Docker) |
+| `uv run poe db-down` | stop local Postgres and keep its data |
+| `uv run poe db-reset` | delete all local Postgres data and start fresh |
 
 ## Git hooks
 

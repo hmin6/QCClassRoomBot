@@ -1,0 +1,27 @@
+# Local development only. Start it with `uv run poe db-up` from backend/.
+name: qcrooms
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      # Override these in .env. Postgres only reads them when it creates the volume, so run `poe db-reset` after a change.
+      POSTGRES_USER: ${POSTGRES_USER:-qcrooms}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-qcrooms}
+      POSTGRES_DB: ${POSTGRES_DB:-qcrooms}
+    ports:
+      # Loopback only, so the database isn't reachable from the network.
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # Check over TCP: during first-time setup a temporary server listens on the socket only.
+      # $$ leaves the variables for the container's shell to expand.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+      start_period: 30s
+
+volumes:
+  pgdata:
