@@ -60,7 +60,7 @@ uv sync
 uv run poe check
 ```
 
-`check` runs the linter, type checker, and tests. See [backend/README.md](backend/README.md) for the other tasks.
+`check` runs the linter, type checker, and unit tests. See [backend/README.md](backend/README.md) for the other tasks.
 
 Then install the Git hooks, once per clone:
 
@@ -87,6 +87,12 @@ docker compose exec db psql -U qcrooms
 ```
 
 `uv run poe db-down` stops Postgres and keeps its data. `uv run poe db-reset` deletes the data and starts fresh.
+
+## CI
+
+[GitHub Actions](.github/workflows/ci.yml) runs `poe check`, the pre-commit hooks, and a Postgres 16 job for integration
+tests on every pull request and every push to `main`. You can also start it by hand from the Actions tab. When
+`poe check` passes, the coverage report is attached to the run as the `coverage-report` artifact.
 
 ## License
 

@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  # main only: PR branches are covered by pull_request, so they don't run twice.
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  # A new push to a PR replaces its older run. A run in progress on main is never cancelled.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # Fail if uv.lock is out of date. An environment variable also reaches the `uv run` calls poe makes.
+  UV_LOCKED: "1"
+
+defaults:
+  run:
+    working-directory: backend
+
+# The job names are required status checks (#8). Renaming one blocks merging until the branch rules are updated.
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.5"
+          enable-cache: true
+      - run: uv run poe check
+      - run: uv run coverage html
+      - uses: actions/upload-artifact@v7
+        with:
+          name: coverage-report
+          path: backend/htmlcov/
+          if-no-files-found: error
+
+  pre-commit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.5"
+          enable-cache: true
+      - run: uv run pre-commit run --all-files --show-diff-on-failure
+
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # The defaults from docker-compose.yml, as in .env.example.
+      DATABASE_URL: postgresql://qcrooms:qcrooms@127.0.0.1:5432/qcrooms
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.5"
+          enable-cache: true
+      # Compose instead of a service container, so the image tag is only set in docker-compose.yml.
+      - name: Start Postgres
+        run: uv run poe db-up
+      - name: Check that Postgres accepts queries
+        run: psql "$DATABASE_URL" --command "select version()"
+      # pytest fails when it finds no tests, so skip this until #32 adds the first one.
+      - name: Run integration tests
+        if: ${{ hashFiles('backend/tests/integration/**/test_*.py') != '' }}
+        run: uv run poe test-integration

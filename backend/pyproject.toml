@@ -52,8 +52,12 @@ help = "Type-check with pyright in strict mode"
 cmd = "pyright"
 
 [tool.poe.tasks.test]
-help = "Run the tests with line and branch coverage"
-cmd = "pytest --cov=qcrooms --cov-branch --cov-report=term-missing"
+help = "Run the unit tests with line and branch coverage"
+cmd = "pytest tests/unit --cov=qcrooms --cov-branch --cov-report=term-missing"
+
+[tool.poe.tasks.test-integration]
+help = "Run the integration tests (no tests until issue 32)"
+cmd = "pytest tests/integration"
 
 [tool.poe.tasks.check]
 help = "Run lint, typecheck, and test, stopping at the first failure"
