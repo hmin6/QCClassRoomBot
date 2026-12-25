@@ -16,6 +16,12 @@ Run these from `backend/`. The only prerequisite is [uv](https://docs.astral.sh/
 | `uv run poe test` | run the tests with coverage |
 | `uv run poe dev` | serve the API (not available until #27) |
 
+## Git hooks
+
+Install them once per clone with `uv run pre-commit install --hook-type pre-commit --hook-type commit-msg`. To run the
+file checks on the whole repo, use `uv run pre-commit run --all-files`. The hooks are configured in
+`../.pre-commit-config.yaml`, and the commit message hook is `tools/strip_claude_trailer.py`.
+
 ## Test data
 
 `tests/fixtures/` holds the Fall 2026 schedule CSV export used as test data (trimmed in #12).

@@ -1,0 +1,37 @@
+# Install once per clone, from backend/:
+#   uv run pre-commit install --hook-type pre-commit --hook-type commit-msg
+default_install_hook_types: [pre-commit, commit-msg]
+default_stages: [pre-commit]
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml
+      # Schedule exports stay byte-for-byte as downloaded.
+      - id: end-of-file-fixer
+        exclude: ^backend/tests/fixtures/
+      # Issue forms prefill "- [ ] " and "1. ", where the trailing space is intended.
+      - id: trailing-whitespace
+        exclude: ^(backend/tests/fixtures|\.github/ISSUE_TEMPLATE)/
+
+  # Run through uv so the hooks use the versions in backend/uv.lock, the same as `poe check`.
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff
+        entry: uv run --frozen --project backend ruff check --fix
+        language: system
+        types_or: [python, pyi]
+        require_serial: true
+      - id: ruff-format
+        name: ruff-format
+        entry: uv run --frozen --project backend ruff format
+        language: system
+        types_or: [python, pyi]
+        require_serial: true
+      - id: strip-claude-trailer
+        name: strip Claude attribution
+        entry: uv run --frozen --project backend python backend/tools/strip_claude_trailer.py
+        language: system
+        stages: [commit-msg]

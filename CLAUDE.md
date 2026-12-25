@@ -27,6 +27,7 @@ backend/
     unit/             # fast tests, no network or database
     integration/      # tests against real Postgres (#32)
     fixtures/         # sample schedule CSV exports
+  tools/              # dev scripts (the commit-msg hook)
 web/                  # web frontend (placeholder)
 docs/
   adr/                # Architecture Decision Records
