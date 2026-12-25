@@ -58,14 +58,19 @@ docs/
 
 - Poe runs one task per call: `poe lint test` does not run both. Add new tasks to `pyproject.toml`, not to scripts.
 - Add dependencies with `uv add <pkg>` (or `uv add --dev <pkg>`) from `backend/`, and commit `uv.lock`.
-- CI (`.github/workflows/ci.yml`) has three jobs: `check`, `pre-commit`, and `integration`. Don't rename them: #8
-  makes them required status checks.
+- CI (`.github/workflows/ci.yml`) has three jobs: `check`, `pre-commit`, and `integration`. Don't rename them:
+  they are required status checks, so a rename blocks every merge until the ruleset is updated.
 - Local Postgres 16 runs with Docker Compose (`docker-compose.yml`, `poe db-up`). Defaults work without a `.env`;
   `.env.example` lists what can be overridden and the `DATABASE_URL`. `psql` isn't installed on the dev machine: use
   `docker compose exec db psql -U qcrooms`.
 
 ## Workflow
 
+- The "Protect main" ruleset covers `main` with no bypass, even for the owner: changes need a PR (0 approvals), the
+  three CI checks must pass, only squash merges are allowed, and force pushes and deletion are blocked. Never edit or
+  disable the ruleset without asking.
+- Issues are tracked on the [QC Classroom Bot board](https://github.com/users/hmin6/projects/6): Backlog → Ready →
+  In Progress → In Review → Done. Closing an issue moves its card to Done.
 - For each issue: read it with `gh issue view <n>`, propose a plan, and **wait for approval before writing code**.
 - Branch names: `<type>/<issue>-<slug>`, e.g. `docs/2-claude-md`. When there's no issue, use `<type>/<slug>`,
   e.g. `docs/claude-md-review-rule`.
@@ -79,7 +84,9 @@ docs/
   criteria and the rules in this file, and reports problems. Fix real problems it finds (note nits but don't act
   on them) and push. Then give the user a short summary (what changed, review findings, anything uncertain) and
   ask whether to merge. **Merge only after the user says so.**
-- Merge PRs with `gh pr merge <n> --squash --delete-branch`. Never use `--force` or `--admin`.
+- Merge PRs with `gh pr merge <n> --squash --delete-branch`. If CI is still running, add `--auto` to queue the merge
+  until the checks pass. Queuing counts as merging, so it needs the user's go-ahead too. Never use `--force` or
+  `--admin`.
 - After merging: `git checkout main`, `git pull`.
 - Never add `Co-authored-by` trailers or "Generated with Claude Code" lines to commits or PRs.
 
