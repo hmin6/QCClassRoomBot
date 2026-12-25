@@ -9,11 +9,12 @@ Run these from `backend/`. The only prerequisite is [uv](https://docs.astral.sh/
 | Command | What it does |
 |---|---|
 | `uv sync` | install Python and all dependencies |
-| `uv run poe check` | lint, type-check, and test |
+| `uv run poe check` | lint, type-check, and run the unit tests |
 | `uv run poe lint` | check lint rules and formatting |
 | `uv run poe format` | apply lint fixes and formatting |
 | `uv run poe typecheck` | run pyright in strict mode |
-| `uv run poe test` | run the tests with coverage |
+| `uv run poe test` | run the unit tests with coverage |
+| `uv run poe test-integration` | run the integration tests (none until #32) |
 | `uv run poe dev` | serve the API (not available until #27) |
 | `uv run poe db-up` | start local Postgres and wait until it's healthy (needs Docker) |
 | `uv run poe db-down` | stop local Postgres and keep its data |
