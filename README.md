@@ -71,7 +71,22 @@ uv run pre-commit install --hook-type pre-commit --hook-type commit-msg
 On each commit they fix formatting and lint problems and remove Claude attribution lines from the message. If a hook
 changes a file, the commit stops: `git add` the fix and commit again.
 
-Local Postgres is coming in [#6](../../issues/6).
+### Local Postgres
+
+You need [Docker Desktop](https://docs.docker.com/desktop/), or Docker Engine with the Compose plugin. From `backend/`:
+
+```
+uv run poe db-up
+```
+
+This starts Postgres 16 on `127.0.0.1:5432` and waits until it's ready. The connection string is in
+[.env.example](.env.example); copy it to `.env` in the repo root if you want to change the defaults. For a SQL shell:
+
+```
+docker compose exec db psql -U qcrooms
+```
+
+`uv run poe db-down` stops Postgres and keeps its data. `uv run poe db-reset` deletes the data and starts fresh.
 
 ## License
 

@@ -63,3 +63,18 @@ sequence = ["lint", "typecheck", "test"]
 [tool.poe.tasks.dev]
 help = "Serve the API locally (not available until issue 27)"
 cmd = "python -c \"raise SystemExit('No API yet: wired up in issue 27')\""
+
+[tool.poe.tasks.db-up]
+help = "Start local Postgres and wait until it's healthy"
+cmd = "docker compose --file ../docker-compose.yml up --detach --wait"
+
+[tool.poe.tasks.db-down]
+help = "Stop local Postgres and keep its data"
+cmd = "docker compose --file ../docker-compose.yml down"
+
+[tool.poe.tasks.db-reset]
+help = "Delete all local Postgres data and start fresh"
+sequence = [
+    { cmd = "docker compose --file ../docker-compose.yml down --volumes" },
+    { ref = "db-up" },
+]

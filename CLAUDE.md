@@ -51,10 +51,15 @@ docs/
   | `typecheck` | pyright in strict mode |
   | `test` | pytest with line and branch coverage |
   | `dev` | placeholder that exits 1 until the API exists (#27) |
+  | `db-up` | start local Postgres and wait until it's healthy |
+  | `db-down` | stop local Postgres, keep its data |
+  | `db-reset` | **delete all local Postgres data** and start fresh |
 
 - Poe runs one task per call: `poe lint test` does not run both. Add new tasks to `pyproject.toml`, not to scripts.
 - Add dependencies with `uv add <pkg>` (or `uv add --dev <pkg>`) from `backend/`, and commit `uv.lock`.
-- Local Postgres runs with Docker Compose (`docker compose up`, set up in #6).
+- Local Postgres 16 runs with Docker Compose (`docker-compose.yml`, `poe db-up`). Defaults work without a `.env`;
+  `.env.example` lists what can be overridden and the `DATABASE_URL`. `psql` isn't installed on the dev machine: use
+  `docker compose exec db psql -U qcrooms`.
 
 ## Workflow
 
