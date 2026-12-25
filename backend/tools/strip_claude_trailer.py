@@ -14,7 +14,8 @@ ATTRIBUTION_LINE = re.compile(
         claude (?:\s+(?:code|opus|sonnet|haiku|fable)\b[^<]*)? \s* (?:<.*)?  # by name
         | .*noreply@anthropic\.com.*                                         # by email
     )
-    | (?:🤖\s*)? generated\ with\ \[?claude\ code\]? (?:\(\S*\))? \.?
+    # Windows PowerShell 5.1 turns the emoji into question marks when piping to git.
+    | (?:(?:🤖|\?+)\s*)? generated\ with\ \[?claude\ code\]? (?:\(\S*\))? \.?
     """,
     re.IGNORECASE | re.VERBOSE,
 )

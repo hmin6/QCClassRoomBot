@@ -27,6 +27,7 @@ def run_hook(tmp_path: Path, message: bytes) -> bytes:
         "Co-authored-by: Some Bot <noreply@anthropic.com>",
         "Generated with Claude Code",
         "🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+        "?? Generated with [Claude Code](https://claude.com/claude-code)",
     ],
 )
 def test_removes_attribution_line(tmp_path: Path, line: str) -> None:
