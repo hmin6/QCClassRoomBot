@@ -62,6 +62,15 @@ uv run poe check
 
 `check` runs the linter, type checker, and tests. See [backend/README.md](backend/README.md) for the other tasks.
 
+Then install the Git hooks, once per clone:
+
+```
+uv run pre-commit install --hook-type pre-commit --hook-type commit-msg
+```
+
+On each commit they fix formatting and lint problems and remove Claude attribution lines from the message. If a hook
+changes a file, the commit stops: `git add` the fix and commit again.
+
 Local Postgres is coming in [#6](../../issues/6).
 
 ## License

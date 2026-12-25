@@ -10,6 +10,7 @@ dependencies = []
 dev = [
     "hypothesis>=6.178.0",
     "poethepoet>=0.49.0",
+    "pre-commit>=4.7.0",
     "pyright[nodejs]>=1.1.414",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
@@ -27,7 +28,7 @@ line-length = 100
 select = ["E", "W", "F", "I", "B", "UP", "SIM", "C4", "PT", "RUF"]
 
 [tool.pyright]
-include = ["src", "tests"]
+include = ["src", "tests", "tools"]
 pythonVersion = "3.12"
 typeCheckingMode = "strict"
 
