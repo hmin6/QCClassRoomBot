@@ -12,7 +12,7 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
-  # A new push to a PR replaces its older run. Runs on main always finish.
+  # A new push to a PR replaces its older run. A run in progress on main is never cancelled.
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:

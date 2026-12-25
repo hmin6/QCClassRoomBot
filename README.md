@@ -91,8 +91,8 @@ docker compose exec db psql -U qcrooms
 ## CI
 
 [GitHub Actions](.github/workflows/ci.yml) runs `poe check`, the pre-commit hooks, and a Postgres 16 job for integration
-tests on every pull request and every push to `main`. You can also start it by hand from the Actions tab. The coverage
-report is attached to each run as the `coverage-report` artifact.
+tests on every pull request and every push to `main`. You can also start it by hand from the Actions tab. When
+`poe check` passes, the coverage report is attached to the run as the `coverage-report` artifact.
 
 ## License
 
