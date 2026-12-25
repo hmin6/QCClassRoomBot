@@ -8,7 +8,7 @@ empty (events, exams, and locked labs aren't in the data). See [README.md](READM
 
 ## Stack
 
-- **Backend:** Python 3.12+, uv, Pydantic, FastAPI
+- **Backend:** Python 3.12+, uv, poethepoet (task runner), Pydantic, FastAPI
 - **Quality:** ruff (lint + format), pyright in strict mode, pytest + pytest-cov + hypothesis, Testcontainers for integration tests
 - **Data:** Postgres 16, Alembic migrations, Docker Compose for local dev
 - **Bot:** Discord, via the interactions endpoint (not a gateway bot)
@@ -18,14 +18,14 @@ empty (events, exams, and locked labs aren't in the data). See [README.md](READM
 
 ```
 backend/
-  src/qcrooms/        # (planned in #4)
+  src/qcrooms/
     domain/           # pure models and logic: NO I/O
     scraper/          # download + parse the schedule CSV
     db/               # Postgres access, migrations, loader
     api/              # FastAPI app
   tests/
-    unit/             # (planned in #4)
-    integration/      # (planned in #4)
+    unit/             # fast tests, no network or database
+    integration/      # tests against real Postgres (#32)
     fixtures/         # sample schedule CSV exports
 web/                  # web frontend (placeholder)
 docs/
@@ -39,8 +39,20 @@ docs/
 
 - The dev machine is **Windows**. The user's shell is PowerShell; Claude Code runs commands through Git Bash.
   Write commands and scripts that work there (no make, no Unix-only tools in project tooling).
-- The task runner and the dev/test/lint/typecheck commands are defined in #4. #4 must pick something that works
-  on Windows (e.g. `just` or `uv run`), **not make**. Until #4 lands there are no project commands.
+- Tasks are poethepoet tasks defined in `backend/pyproject.toml`. Run `uv run poe <task>` from `backend/`, or
+  `uv run --directory backend poe <task>` from the repo root. uv installs everything else on first run.
+
+  | Task | What it does |
+  |---|---|
+  | `check` | `lint`, `typecheck`, then `test`; stops at the first failure. Run it before every push. |
+  | `lint` | ruff lint rules and format check (changes nothing) |
+  | `format` | apply ruff lint fixes and formatting |
+  | `typecheck` | pyright in strict mode |
+  | `test` | pytest with line and branch coverage |
+  | `dev` | placeholder that exits 1 until the API exists (#27) |
+
+- Poe runs one task per call: `poe lint test` does not run both. Add new tasks to `pyproject.toml`, not to scripts.
+- Add dependencies with `uv add <pkg>` (or `uv add --dev <pkg>`) from `backend/`, and commit `uv.lock`.
 - Local Postgres runs with Docker Compose (`docker compose up`, set up in #6).
 
 ## Workflow
